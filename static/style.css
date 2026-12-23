@@ -1,51 +1,174 @@
-/* Simple styles for MindStack Mini */
-body {
-    font-family: Arial, sans-serif;
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 16px;
-    color: #111;
+/* 1. Colors: change a color here and it changes everywhere */
+:root {
+    --purple: #4b2fd6;
+    --light-purple: #e6e0ff;
+    --dark: #17122e;
+    --gray: #625d78;
+    --shadow: 0 16px 40px rgba(75, 47, 214, 0.14);
 }
 
+/* 2. Page */
+* { box-sizing: border-box; }
+
+body {
+    font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+    max-width: 1000px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 24px;
+    color: var(--dark);
+}
+
+html { background: linear-gradient(160deg, #ffffff, #ddd5ff) fixed; }
+
+h1 { font-size: 46px; line-height: 1.1; margin: 0 0 12px; }
+h2 { font-size: 22px; margin: 0 0 16px; }
+.purple { color: var(--purple); }
+.intro { color: var(--gray); font-size: 19px; margin: 0 0 36px; }
+
+/* 3. Top menu */
 header {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 24px;
+    align-items: center;
+    margin-bottom: 52px;
 }
 
-header a { color: #4b2fd6; text-decoration: none; }
-header .logo { font-weight: bold; color: #111; }
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--dark);
+    text-decoration: none;
+}
 
-label { display: block; margin-top: 12px; }
+/* Two small cards on top of each other */
+.logo-icon {
+    width: 20px;
+    height: 26px;
+    border-radius: 5px;
+    background: var(--purple);
+    box-shadow: 6px -4px 0 #b3a4ff;
+}
+
+/* 4. Buttons */
+button, .button {
+    display: inline-block;
+    padding: 14px 28px;
+    font: inherit;
+    font-weight: bold;
+    color: white;
+    background: var(--purple);
+    border: 2px solid var(--purple);
+    border-radius: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover, .button:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.small { padding: 10px 20px; }
+.secondary { color: var(--purple); background: white; }
+.buttons { display: flex; justify-content: center; gap: 14px; }
+
+/* 5. Add card page */
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+
+.panel {
+    padding: 32px;
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+label { display: block; margin-bottom: 6px; font-weight: bold; }
 
 input {
     width: 100%;
-    padding: 10px;
-    margin-top: 4px;
-    box-sizing: border-box;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    margin-bottom: 20px;
+    padding: 14px;
+    font: inherit;
+    border: 2px solid var(--light-purple);
+    border-radius: 12px;
 }
 
-button, .button {
-    display: inline-block;
-    margin-top: 16px;
-    padding: 10px 20px;
-    background: #4b2fd6;
-    color: white;
-    border: 2px solid #4b2fd6;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 16px;
-    cursor: pointer;
+input:focus { outline: none; border-color: var(--purple); }
+.warning { padding: 12px; color: #a3001b; background: #ffe8ec; border-radius: 12px; }
+.count { padding: 2px 12px; color: var(--purple); background: var(--light-purple); border-radius: 20px; }
+
+.card-list { margin: 0; padding: 0; list-style: none; }
+
+.card-list li {
+    margin-bottom: 12px;
+    padding: 16px 20px;
+    color: var(--gray);
+    background: white;
+    border-radius: 16px;
+    overflow-wrap: anywhere;
 }
 
-.secondary { background: white; color: #111; border-color: #111; }
+.card-list strong { display: block; font-size: 18px; color: var(--dark); }
 
-.warning { color: #b00020; }
-.label { color: #4b2fd6; font-size: 12px; margin-bottom: 0; }
-.question { font-size: 32px; margin-top: 4px; }
-.answer { font-size: 20px; margin-top: 4px; }
-.counter { color: #666; }
-.percent { font-size: 48px; margin: 8px 0; }
-.card-list { padding-left: 20px; }
+/* 6. Study page */
+.round { max-width: 580px; margin: 0 auto; text-align: center; }
+.counter { margin: 0 0 10px; font-weight: bold; color: var(--gray); }
+
+.progress { height: 10px; background: white; border-radius: 10px; overflow: hidden; }
+.progress div { height: 100%; background: var(--purple); border-radius: 10px; }
+
+/* The two extra shadows look like more cards under this one */
+.flashcard {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 320px;
+    margin: 32px 0 60px;
+    padding: 32px;
+    background: white;
+    border-radius: 28px;
+    box-shadow: 0 14px 0 -6px #c9beff, 0 28px 0 -12px #b3a4ff, var(--shadow);
+    overflow-wrap: anywhere;
+}
+
+.label { margin: 0; font-weight: bold; color: var(--purple); }
+.question { margin: 4px 0 0; font-size: 50px; font-weight: bold; }
+.answer { margin: 4px 0 0; font-size: 28px; }
+.flip .question { margin-bottom: 28px; }
+
+/* The card turns when the answer opens */
+.flip { animation: flip 0.6s ease-out; }
+@keyframes flip { from { transform: perspective(1000px) rotateY(90deg); } }
+
+/* 7. Result page */
+.ring {
+    display: grid;
+    place-items: center;
+    width: 220px;
+    height: 220px;
+    margin: 32px auto;
+    border-radius: 50%;
+    background: conic-gradient(var(--purple) var(--percent), var(--light-purple) 0);
+}
+
+.ring span {
+    display: grid;
+    place-items: center;
+    width: 172px;
+    height: 172px;
+    font-size: 52px;
+    font-weight: bold;
+    background: white;
+    border-radius: 50%;
+}
+
+/* 8. Phones */
+@media (max-width: 700px) {
+    header { margin-bottom: 36px; }
+    h1 { font-size: 34px; }
+    .columns { grid-template-columns: 1fr; }
+    .question { font-size: 38px; }
+    button, .button { padding: 12px 16px; font-size: 15px; }
+    .logo { gap: 12px; font-size: 17px; }
+}

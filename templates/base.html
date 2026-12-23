@@ -8,8 +8,8 @@
 </head>
 <body>
     <header>
-        <a href="{{ url_for('add_card') }}" class="logo">MindStack Mini</a>
-        <a href="{{ url_for('start_round') }}">Start studying</a>
+        <a href="{{ url_for('add_card') }}" class="logo"><span class="logo-icon"></span>MindStack Mini</a>
+        <a href="{{ url_for('start_round') }}" class="button small">Start studying</a>
     </header>
     <main>
         {% block content %}{% endblock %}

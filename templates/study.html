@@ -1,19 +1,30 @@
 {% extends "base.html" %}
 {% block content %}
-<p class="counter">Card {{ number }} / {{ total }}</p>
+<div class="round">
+    <p class="counter">Card {{ number }} / {{ total }}</p>
+    <div class="progress"><div style="width: {{ number * 100 / total }}%"></div></div>
 
-<p class="label">QUESTION</p>
-<p class="question">{{ card["question"] }}</p>
+    {% if show_answer %}
+    <div class="flashcard flip">
+        <p class="label">Question</p>
+        <p class="question">{{ card["question"] }}</p>
+        <p class="label">Answer</p>
+        <p class="answer">{{ card["answer"] }}</p>
+    </div>
 
-{% if show_answer %}
-    <p class="label">ANSWER</p>
-    <p class="answer">{{ card["answer"] }}</p>
-
-    <form method="post" action="{{ url_for('rate') }}">
-        <button type="submit" name="choice" value="knew">I knew it</button>
+    <form method="post" action="{{ url_for('rate') }}" class="buttons">
         <button type="submit" name="choice" value="didnt" class="secondary">I didn't know</button>
+        <button type="submit" name="choice" value="knew">I knew it</button>
     </form>
-{% else %}
-    <a class="button" href="{{ url_for('study', show=1) }}">Show answer</a>
-{% endif %}
+    {% else %}
+    <div class="flashcard">
+        <p class="label">Question</p>
+        <p class="question">{{ card["question"] }}</p>
+    </div>
+
+    <div class="buttons">
+        <a class="button" href="{{ url_for('study', show=1) }}">Show answer</a>
+    </div>
+    {% endif %}
+</div>
 {% endblock %}

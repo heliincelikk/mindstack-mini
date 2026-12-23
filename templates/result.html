@@ -1,9 +1,13 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Round complete</h1>
-<p class="percent">{{ percent }}%</p>
-<p>You knew {{ known }} of {{ total }} cards</p>
+<div class="round panel">
+    <h1>Round complete</h1>
+    <div class="ring" style="--percent: {{ percent }}%"><span>{{ percent }}%</span></div>
+    <p class="intro">You knew {{ known }} of {{ total }} cards</p>
 
-<a class="button" href="{{ url_for('start_round') }}">Study again</a>
-<a class="button secondary" href="{{ url_for('add_card') }}">Add a new card</a>
+    <div class="buttons">
+        <a class="button secondary" href="{{ url_for('add_card') }}">Add a new card</a>
+        <a class="button" href="{{ url_for('start_round') }}">Study again</a>
+    </div>
+</div>
 {% endblock %}
