@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Round complete</h1>
+<p class="percent">{{ percent }}%</p>
+<p>You knew {{ known }} of {{ total }} cards</p>
+
+<a class="button" href="{{ url_for('start_round') }}">Study again</a>
+<a class="button secondary" href="{{ url_for('add_card') }}">Add a new card</a>
+{% endblock %}
