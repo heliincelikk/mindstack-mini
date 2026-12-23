@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>New card</h1>
+
+{% if warning %}
+<p class="warning">{{ warning }}</p>
+{% endif %}
+
+<form method="post">
+    <label for="question">Question</label>
+    <input type="text" id="question" name="question">
+
+    <label for="answer">Answer</label>
+    <input type="text" id="answer" name="answer">
+
+    <button type="submit">Save</button>
+</form>
+
+<h2>Your cards ({{ cards|length }})</h2>
+<ul class="card-list">
+    {% for card in cards %}
+    <li><strong>{{ card["question"] }}</strong> - {{ card["answer"] }}</li>
+    {% else %}
+    <li>No cards yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
